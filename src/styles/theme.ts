@@ -1,27 +1,46 @@
 const colors = {
+  // Primary palette (aligned to Kept Protocol brand tones)
   primary: {
-    50: '#f0f9ff',
-    100: '#e0f2fe',
-    200: '#bae6fd',
-    300: '#7dd3fc',
-    400: '#38bdf8',
-    500: '#0ea5e9',
-    600: '#0284c7',
-    700: '#0369a1',
-    800: '#075985',
-    900: '#0c4a6e',
+    50: '#f3fbf9',
+    100: '#e6f7f3',
+    200: '#cfeeeb',
+    300: '#9fe7dd',
+    400: '#66dfcf',
+    500: '#6fd2c0',
+    600: '#47bfa8',
+    700: '#2f927d',
+    800: '#235e4f',
+    900: '#15382b',
   },
-  secondary: {
-    50: '#f8fafc',
-    100: '#f1f5f9',
-    200: '#e2e8f0',
-    300: '#cbd5e1',
-    400: '#94a3b8',
-    500: '#64748b',
-    600: '#475569',
-    700: '#334155',
-    800: '#1e293b',
-    900: '#0f172a',
+  // Dark theme tokens
+  background: {
+    dark: '#0A0A0A',
+    card: '#111111',
+    darker: '#050505',
+  },
+  // Light theme tokens
+  light: {
+    background: '#FFFFFF',
+    card: '#F8FAFC',
+    surface: '#FFFFFF',
+    text: '#0F172A',
+    subtle: '#6B7280',
+  },
+  accent: {
+    // Kept Protocol brand colors
+    primary: '#6fd2c0', // main brand color
+    accent: '#1cd6c6', // accent color
+    glow: 'rgba(28,214,198,0.15)',
+    highlight: '#34e7d0',
+  },
+  text: {
+    primary: '#FFFFFF',
+    secondary: '#A3A3A3',
+    disabled: '#525252',
+  },
+  border: {
+     light: 'rgba(255, 255, 255, 0.08)',
+     brand: 'rgba(28,214,198,0.18)',
   },
   success: {
     50: '#f0fdf4',

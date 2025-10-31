@@ -27,8 +27,14 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-white dark:bg-gray-900`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen`}
       >
+        {/* Pre-hydration script: set theme class and CSS variables before React hydrates to avoid FOUC */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `;(function(){try{var dark={bg:'#0A0A0A',card:'#111111',text:'#FFFFFF',textSecondary:'#A3A3A3',primary:'#6fd2c0',accent:'#1cd6c6',border:'rgba(255,255,255,0.08)'};var light={bg:'#FFFFFF',card:'#F8FAFC',text:'#0F172A',textSecondary:'#6B7280',primary:'#6fd2c0',accent:'#1cd6c6',border:'rgba(15,23,42,0.06)'};var t='';try{t=localStorage.getItem('themePreference')||localStorage.getItem('theme');}catch(e){}if(!t){try{t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}catch(e){t='light';}}var vars=t==='dark'?dark:light;var r=document.documentElement;if(t==='dark'){r.classList.add('dark');}else{r.classList.remove('dark');}r.style.setProperty('--bg',vars.bg);r.style.setProperty('--card',vars.card);r.style.setProperty('--text',vars.text);r.style.setProperty('--text-secondary',vars.textSecondary);r.style.setProperty('--primary',vars.primary);r.style.setProperty('--accent',vars.accent);r.style.setProperty('--border',vars.border);}catch(e){} })();`,
+          }}
+        />
         <ThemeProvider>
           {children}
         </ThemeProvider>
