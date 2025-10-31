@@ -1,36 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kept Protocol
+
+A secure DeFi protocol for individual users, focusing on wallet integration and user interface.
+
+## Features
+
+- Multi-wallet support (MetaMask, WalletConnect, Coinbase Wallet, Rainbow)
+- Light/Dark theme support
+- Responsive design
+- TypeScript support
+- Modern development tools (ESLint, Prettier)
+- Tailwind CSS for styling
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18.x or later
+- npm 9.x or later
+
+### Installation
+
+1. Clone the repository and install dependencies:
+```bash
+git clone <repository-url>
+cd kept
+npm install
+```
+
+2. Copy the environment variables:
+```bash
+cp .env.example .env.local
+```
+
+3. Update the environment variables in `.env.local` with your own values:
+- `NEXT_PUBLIC_ALCHEMY_KEY`: Your Alchemy API key
+- `NEXT_PUBLIC_INFURA_KEY`: Your Infura API key
+- `NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID`: Your WalletConnect project ID
+
+### Development
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build and Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# Build the application
+npm run build
 
-## Learn More
+# Start production server
+npm start
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+├── app/                 # Next.js App Router pages
+├── components/          # React components
+│   ├── common/         # Shared/UI components
+│   └── wallet/         # Wallet-related components
+├── config/             # Configuration files
+├── hooks/              # Custom React hooks
+├── lib/               # Utility functions
+├── styles/            # Global styles and theme
+└── types/             # TypeScript type definitions
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Technologies
 
-## Deploy on Vercel
+- [Next.js](https://nextjs.org/) - React framework
+- [TypeScript](https://www.typescriptlang.org/) - JavaScript with syntax for types
+- [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework
+- [ESLint](https://eslint.org/) - JavaScript linter
+- [Prettier](https://prettier.io/) - Code formatter
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Development Tools
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The project uses several development tools to ensure code quality:
+
+- ESLint for code linting
+- Prettier for code formatting
+- TypeScript for type checking
+- Tailwind CSS for styling
+- Class Variance Authority for component variants
+
+## License
+
+MIT
