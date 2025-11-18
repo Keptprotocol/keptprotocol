@@ -9,11 +9,17 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@biconomy/account": "^4.5.7",
+    "@web3auth/base": "^9.7.0",
+    "@web3auth/ethereum-provider": "^9.7.0",
+    "@web3auth/modal": "^10.7.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "ethers": "^5.8.0",
     "next": "16.0.1",
     "react": "19.2.0",
     "react-dom": "19.2.0",
+    "react-toastify": "^10.0.6",
     "tailwind-merge": "^3.3.1"
   },
   "devDependencies": {

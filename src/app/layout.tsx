@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/common/ThemeProvider";
+import { WalletProvider } from "@/components/wallet/WalletProvider";
+import { ToastContainer } from 'react-toastify';
 import { APP } from "@/config/env";
 import "./globals.css";
+import 'react-toastify/dist/ReactToastify.css';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,6 +31,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen`}
+        suppressHydrationWarning
       >
         {/* Pre-hydration script: set theme class and CSS variables before React hydrates to avoid FOUC */}
         <script
@@ -36,7 +40,21 @@ export default function RootLayout({
           }}
         />
         <ThemeProvider>
-          {children}
+          <WalletProvider>
+            {children}
+            <ToastContainer
+              position="top-right"
+              autoClose={5000}
+              hideProgressBar={false}
+              newestOnTop={false}
+              closeOnClick
+              rtl={false}
+              pauseOnFocusLoss
+              draggable
+              pauseOnHover
+              theme="dark"
+            />
+          </WalletProvider>
         </ThemeProvider>
       </body>
     </html>
