@@ -147,7 +147,7 @@
 
 ---
 
-## ⏱️ **Estimated Hours Worked**
+## ⏱️ **Hours Worked**
 
 ### **Development Time Breakdown:**
 
