@@ -3,6 +3,7 @@
 import React, { createContext, useContext } from 'react';
 import { useWallet } from '@/hooks/useWallet';
 import { BiconomySmartAccountV2 } from '@biconomy/account';
+import { WalletType } from '@/types/wallet';
 
 interface WalletContextType {
   address: string | null;
@@ -11,7 +12,8 @@ interface WalletContextType {
   isConnected: boolean;
   chainId: number;
   chainName: string;
-  connect: (chainIndex?: number) => Promise<void>;
+  walletType: WalletType | null;
+  connect: (walletType: WalletType, chainIndex?: number) => Promise<void>;
   disconnect: () => Promise<void>;
   switchChain: (chainIndex: number) => Promise<void>;
   error: Error | null;
@@ -36,4 +38,3 @@ export function useWalletContext() {
   }
   return context;
 }
-

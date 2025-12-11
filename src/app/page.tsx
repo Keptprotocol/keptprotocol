@@ -1,15 +1,19 @@
 'use client';
 
 import { useState } from "react";
+import Link from "next/link";
 import { WalletConnectButton } from "@/components/wallet/WalletConnectButton";
 import { useWalletContext } from "@/components/wallet/WalletProvider";
 import { useContract } from "@/hooks/useContract";
+import { BalanceDisplay } from "@/components/wallet/BalanceDisplay";
+import { TransactionHistory } from "@/components/common/TransactionHistory";
 import { APP } from "@/config/env";
 import { useTheme } from "@/components/common/ThemeProvider";
 import { Button } from "@/components/common/Button";
 import ThemeDemo from "@/components/common/ThemeDemo";
 import ThemeSettings from "@/components/common/ThemeSettings";
 import { SUPPORTED_CHAINS } from "@/config/chains";
+import { formatAddress } from "@/lib/formatBalance";
 
 // Contract addresses for demonstration
 const CONTRACT_ADDRESSES: Record<number, string> = {
@@ -19,7 +23,7 @@ const CONTRACT_ADDRESSES: Record<number, string> = {
 
 export default function Home() {
   const { theme, toggleTheme } = useTheme();
-  const { connect, disconnect, isConnecting, address, isConnected, chainId, chainName } = useWalletContext();
+  const { connect, disconnect, isConnecting, address, isConnected, chainId, chainName, walletType } = useWalletContext();
   const { getCount, incrementCount, isLoading: isContractLoading, txHash } = useContract();
   const [count, setCount] = useState<string | null>(null);
 
@@ -50,7 +54,6 @@ export default function Home() {
       {/* Navigation Bar */}
       <nav className="absolute top-0 left-0 right-0 flex items-center justify-between px-6 py-4 backdrop-blur-lg border-b z-30" style={{ borderColor: 'var(--border)' }}>
         <div className="flex items-center">
-          {/* Logo Placement - Replace src with your logo */}
           <div className="w-40 h-12 flex items-center">
             <img
               src="/logo.png"
@@ -60,6 +63,13 @@ export default function Home() {
           </div>
         </div>
         <div className="flex items-center gap-4">
+          {isConnected && (
+            <Link href="/settings">
+              <Button variant="ghost" size="sm">
+                Settings
+              </Button>
+            </Link>
+          )}
           <Button
             variant="ghost"
             size="icon"
@@ -89,7 +99,7 @@ export default function Home() {
         </div>
 
         {/* Wallet Connection Section */}
-        <div className="w-full max-w-lg relative z-10">
+        <div className="w-full max-w-2xl relative z-10">
           {!isConnected ? (
             <div className="bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 shadow-lg">
               <WalletConnectButton
@@ -102,21 +112,34 @@ export default function Home() {
               {/* Wallet Info Card */}
               <div className="bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 shadow-lg">
                 <div className="flex flex-col gap-4">
-                  <div>
-                    <p className="text-sm text-[var(--text-secondary)] mb-1">
-                      Smart Account Address
-                    </p>
-                    <p className="text-[var(--text)] font-mono text-sm break-all">
-                      {address}
-                    </p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex-1">
+                      <p className="text-sm text-[var(--text-secondary)] mb-1">
+                        Smart Account Address
+                      </p>
+                      <p className="text-[var(--text)] font-mono text-sm break-all">
+                        {formatAddress(address || '', 6)}
+                      </p>
+                    </div>
+                    <BalanceDisplay />
                   </div>
-                  <div>
-                    <p className="text-sm text-[var(--text-secondary)] mb-1">
-                      Network
-                    </p>
-                    <p className="text-[var(--text)] font-medium">
-                      {chainName}
-                    </p>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <p className="text-sm text-[var(--text-secondary)] mb-1">
+                        Network
+                      </p>
+                      <p className="text-[var(--text)] font-medium">
+                        {chainName}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-sm text-[var(--text-secondary)] mb-1">
+                        Wallet Type
+                      </p>
+                      <p className="text-[var(--text)] font-medium capitalize">
+                        {walletType || 'Unknown'}
+                      </p>
+                    </div>
                   </div>
                   <Button
                     variant="secondary"
@@ -179,6 +202,11 @@ export default function Home() {
                 <p className="text-xs text-[var(--text-secondary)] mt-4 text-center">
                   Gasless transactions powered by Biconomy
                 </p>
+              </div>
+
+              {/* Transaction History */}
+              <div className="bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 shadow-lg">
+                <TransactionHistory maxItems={5} />
               </div>
             </div>
           )}
