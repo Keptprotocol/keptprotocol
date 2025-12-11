@@ -3,13 +3,14 @@
 import { useState, useCallback } from 'react';
 import { ethers } from 'ethers';
 import { PaymasterMode } from '@biconomy/account';
-import { useWallet } from './useWallet';
+import { useWalletContext } from '@/components/wallet/WalletProvider';
 import { SUPPORTED_CHAINS } from '@/config/chains';
 import { contractABI } from '@/contracts/contractABI';
 import { toast } from 'react-toastify';
+import { saveTransaction } from '@/lib/transactionStorage';
 
 export function useContract() {
-  const { smartAccount, chainId } = useWallet();
+  const { smartAccount, chainId, address } = useWalletContext();
   const [isLoading, setIsLoading] = useState(false);
   const [txHash, setTxHash] = useState<string | null>(null);
 
@@ -76,6 +77,22 @@ export function useContract() {
         autoClose: false,
       });
 
+      // Save pending transaction to history
+      const pendingTxHash = `pending_${Date.now()}`;
+      if (address) {
+        saveTransaction({
+          hash: pendingTxHash,
+          chainId,
+          from: address,
+          to: contractAddress,
+          value: '0',
+          timestamp: Date.now(),
+          status: 'pending',
+          type: 'contract_interaction',
+          description: 'Increment Count',
+        });
+      }
+
       // @ts-ignore
       const userOpResponse = await smartAccount.sendTransaction(tx, {
         paymasterServiceData: { mode: PaymasterMode.SPONSORED },
@@ -86,6 +103,21 @@ export function useContract() {
       console.log('Transaction Hash:', transactionHash);
 
       if (transactionHash) {
+        // Update transaction in history with actual hash
+        if (address) {
+          saveTransaction({
+            hash: transactionHash,
+            chainId,
+            from: address,
+            to: contractAddress,
+            value: '0',
+            timestamp: Date.now(),
+            status: 'pending',
+            type: 'contract_interaction',
+            description: 'Increment Count',
+          });
+        }
+
         toast.update(toastId, {
           render: 'Transaction Successful!',
           type: 'success',
@@ -100,6 +132,22 @@ export function useContract() {
     } catch (error) {
       console.error('Transaction error:', error);
       const errorMessage = error instanceof Error ? error.message : 'Transaction failed';
+      
+      // Save failed transaction
+      if (address) {
+        saveTransaction({
+          hash: `failed_${Date.now()}`,
+          chainId,
+          from: address,
+          to: contractAddress,
+          value: '0',
+          timestamp: Date.now(),
+          status: 'failed',
+          type: 'contract_interaction',
+          description: `Increment Count - ${errorMessage}`,
+        });
+      }
+
       toast.update(toastId, {
         render: errorMessage,
         type: 'error',
@@ -109,7 +157,7 @@ export function useContract() {
     } finally {
       setIsLoading(false);
     }
-  }, [smartAccount, getChainConfig]);
+  }, [smartAccount, getChainConfig, chainId, address]);
 
   return {
     getCount,
@@ -118,4 +166,3 @@ export function useContract() {
     txHash,
   };
 }
-
